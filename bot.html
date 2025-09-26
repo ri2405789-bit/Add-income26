@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coin Earn Money Bot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a1a2e;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #e94560;
+      margin-bottom: 30px;
+    }
+
+    /* Card Styles */
+    .card {
+      background-color: #2c2c54;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .card h2 {
+      margin-bottom: 20px;
+      color: #00ffab;
+    }
+
+    .card input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #00aaff;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background-color: #0088cc;
+    }
+
+    .switch-link {
+      margin-top: 10px;
+      display: block;
+      color: #00ffab;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Dashboard */
+    .balance-card {
+      background-color: #2c2c54;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .balance-card p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .balance-card span {
+      font-weight: bold;
+      color: #00ffab;
+    }
+
+    .action-button {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      background-color: #00aaff;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+      padding-left: 25px;
+      box-sizing: border-box;
+      transition: background-color 0.3s ease;
+    }
+
+    .action-button:hover {
+      background-color: #0088cc;
+    }
+
+    .action-button i {
+      margin-right: 15px;
+    }
+
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Registration Section -->
+    <div id="register-section" class="card">
+      <h2>Sign Up</h2>
+      <input type="text" id="reg-username" placeholder="Enter Username">
+      <input type="password" id="reg-password" placeholder="Enter Password">
+      <button onclick="register()">Register</button>
+      <span class="switch-link" onclick="showLogin()">Already have an account? Login</span>
+    </div>
+
+    <!-- Login Section -->
+    <div id="login-section" class="card" style="display:none;">
+      <h2>Login</h2>
+      <input type="text" id="login-username" placeholder="Enter Username">
+      <input type="password" id="login-password" placeholder="Enter Password">
+      <button onclick="login()">Login</button>
+      <span class="switch-link" onclick="showRegister()">Don't have an account? Sign Up</span>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" style="display:none;">
+      <header>
+        <h1>Welcome <span id="user-name"></span></h1>
+      </header>
+      <main>
+        <section class="balance-card">
+          <p>Your Balance: <span>৳ 0</span></p>
+          <p>Total Watch ad: <span>0</span></p>
+          <p>Total Referrals: <span>0</span></p>
+        </section>
+        <section class="button-group">
+          <button class="action-button"><i class="fas fa-play-circle"></i> Watch Ad</button>
+          <button class="action-button"><i class="fas fa-users"></i> Refer & Earn</button>
+          <button class="action-button"><i class="fas fa-sync-alt"></i> Spin</button>
+          <button class="action-button"><i class="fas fa-paper-plane"></i> Official Channel</button>
+          <button class="action-button"><i class="fas fa-headset"></i> Support Admin</button>
+          <button class="action-button"><i class="fas fa-wallet"></i> Withdraw</button>
+        </section>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    // Show Register
+    function showRegister() {
+      document.getElementById("register-section").style.display = "block";
+      document.getElementById("login-section").style.display = "none";
+      document.getElementById("dashboard-section").style.display = "none";
+    }
+
+    // Show Login
+    function showLogin() {
+      document.getElementById("register-section").style.display = "none";
+      document.getElementById("login-section").style.display = "block";
+      document.getElementById("dashboard-section").style.display = "none";
+    }
+
+    // Register Function
+    function register() {
+      let username = document.getElementById("reg-username").value.trim();
+      let password = document.getElementById("reg-password").value.trim();
+
+      if(username && password) {
+        localStorage.setItem("username", username);
+        localStorage.setItem("password", password);
+        alert("Registration Successful! Now login.");
+        showLogin();
+      } else {
+        alert("Please fill all fields!");
+      }
+    }
+
+    // Login Function
+    function login() {
+      let username = document.getElementById("login-username").value.trim();
+      let password = document.getElementById("login-password").value.trim();
+
+      let savedUser = localStorage.getItem("username");
+      let savedPass = localStorage.getItem("password");
+
+      if(username === savedUser && password === savedPass) {
+        document.getElementById("login-section").style.display = "none";
+        document.getElementById("register-section").style.display = "none";
+        document.getElementById("dashboard-section").style.display = "block";
+        document.getElementById("user-name").innerText = username;
+      } else {
+        alert("Invalid Username or Password!");
+      }
+    }
+  </script>
+</body>
+</html>
